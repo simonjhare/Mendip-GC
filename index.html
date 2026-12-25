@@ -93,7 +93,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <p><b>Yellow lines</b> cross the fairway where the tee shot lands and 25 yards either side. <b>Sand labels</b> give the yards to reach a bunker and to clear it, in a straight line on the flat, ignoring any rise or drop. They are measured from the back tee. Once a bunker is past a landing zone, the label has a side stripe and is measured from the middle yellow line of that zone instead. The second set of yellow lines on a par 5 is measured from the first landing spot.</p>
 <p>The holes, greens, tees and bunkers are from OpenStreetMap. Most fairway edges were traced from an aerial photo, so treat them as a guide. Trees that would block the camera fade out as it passes.</p>
 <p>The shots are a made-up par, with a 245-yard drive including roll, or a shorter lay-up where a bunker, the end of the fairway, trees or a short hole calls for it. Ball height is an estimate. Each putt is rolled over the surveyed slope at a stimp of 10.</p>
-<p>Ground heights: Mapterhorn, from the Environment Agency 1 m LiDAR composite (© Environment Agency copyright and/or database right, Open Government Licence). Tree heights: Meta and World Resources Institute canopy height map (CC BY 4.0). Layout: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+<p>Ground heights: Mapterhorn (Environment Agency 1 m LiDAR composite, © Environment Agency copyright and/or database right, Open Government Licence). Tree heights: Meta and World Resources Institute canopy height map (CC BY 4.0). Layout: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
 <div class="row"><button data-close>Close</button></div></dialog>
 <dialog id="setup"><h2>Turn on the aerial photos</h2>
 <p>Paste the public access token from your Mapbox account page. It starts with <b>pk.</b> and is saved only in this browser.</p>
@@ -101,10 +101,10 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <div id="err" role="alert"></div>
 <div class="row"><button id="save">Load photos</button><button class="alt" id="forget">Forget token</button><button class="alt" data-close>Use drawn turf</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>const PHOTO=true,BUILT=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],BUILD="2d704e5b";</script>
+<script>const PHOTO=true,BUILT=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],BUILD="06a66061";</script>
 <script>
 (async()=>{
-const $=i=>document.getElementById(i),lastHole=(v)=>{try{if(v)sessionStorage.setItem('mendip-hole',v);return sessionStorage.getItem('mendip-hole')}catch(e){return null}},asked=+(location.hash.match(/\d+/)||[])[0]||+lastHole(),HOLE_N=BUILT.includes(asked)?asked:BUILT[0];
+const $=i=>document.getElementById(i),lastHole=(v)=>{try{if(v)sessionStorage.setItem('mendip-golf-club-hole',v);return sessionStorage.getItem('mendip-golf-club-hole')}catch(e){return null}},asked=+(location.hash.match(/\d+/)||[])[0]||+lastHole(),HOLE_N=BUILT.includes(asked)?asked:BUILT[0];
 let tm;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2600)};
 $('num').textContent=HOLE_N;
 for(let i=1;i<=18;i++){const b=document.createElement('button');b.textContent=i;b.setAttribute('aria-label','Hole '+i);if(!BUILT.includes(i))b.setAttribute('aria-disabled','true');if(i===HOLE_N)b.setAttribute('aria-current','true');
@@ -339,7 +339,7 @@ function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;clock+=reduce
 const colours={rough:'#6f9150',heath:'#7a8a4c',marsh:'#66794a',wood:'#4d6b3c',fairway:'#7fb257',tee:'#74a951',green:'#93cc6b',bunker:'#ead9ac',sand:'#dccb9e',water_hazard:'#3f7488',path:'#c4b58c',road:'#8d8f8c',building:'#b7a08e'};
 function drawn(g,N,shr){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),q=document.createElement('canvas');q.width=q.height=g.n;const y=q.getContext('2d'),im=y.createImageData(g.n,g.n);
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,big=(i,j)=>Math.sin(i*g.step*.021+Math.sin(j*g.step*.017)*2)+Math.sin(j*g.step*.034+i*g.step*.011);
- for(let j=0;j<g.n;j++)for(let i=0;i<g.n;i++){const h=g.h[(g.n-1-j)*g.n+i]/100,k=(j*g.n+i)*4,b=big(i,j)*7+(rnd()-.5)*16;let r=104+b,G2=132+b*.9,B=68+b*.5;if(h<.35){r=62;G2=118;B=138}else if(h<1.9){r=206+b*.4;G2=191+b*.4;B=152}else if(h<3){r=172;G2=166;B=112}
+ for(let j=0;j<g.n;j++)for(let i=0;i<g.n;i++){const h=g.h[(g.n-1-j)*g.n+i]/100,k=(j*g.n+i)*4,b=big(i,j)*7+(rnd()-.5)*16;let r=104+b,G2=132+b*.9,B=68+b*.5;if(false&&h<.35){r=62;G2=118;B=138}else if(false&&h<1.9){r=206+b*.4;G2=191+b*.4;B=152}else if(false&&h<3){r=172;G2=166;B=112}
   if(shr){const s=(g.n-1-j)*g.n+i;if(shr[s>>3]>>(7-(s&7))&1){r=62+b;G2=84+b;B=48}}im.data.set([r,G2,B,255],k)}
  y.putImageData(im,0,0);x.imageSmoothingQuality='high';x.drawImage(q,0,0,N,N);
  const S=N/(2*g.half),X=a=>(a+g.half)*S,Y=b=>(g.half-b)*S,path=p=>{x.beginPath();p.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](X(a),Y(b)))};
