@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #title p{margin:0;font-size:16px}
 #side{position:fixed;right:calc(16px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));display:flex;gap:2px}
 </style>
-<header id="title" class="panel"><b id="num"></b><div><h1>Mendip Golf Club</h1><p id="facts">Loading</p></div></header>
+<header id="title" class="panel"><b id="num"></b><div><h1 style="--n:16">Mendip Golf Club</h1><p id="facts">Loading</p></div></header>
 <nav id="side"><button id="photoBtn" class="panel" hidden>Photo setup</button><button id="aboutBtn" class="panel">About</button></nav>
 <style>
 #tag{position:fixed;left:0;top:0;pointer-events:none;background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;padding:3px 9px;white-space:nowrap;opacity:0}
@@ -63,8 +63,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 :root:has(#photoBtn:not([hidden])){--sw:110px}
 #title,#cap,#side{top:calc(10px + env(safe-area-inset-top))}
 #title{left:calc(var(--gap) + env(safe-area-inset-left))}#title b{width:52px;padding:0;font-size:30px;display:grid;place-items:center}
-#title div{width:var(--tw);min-height:54px;padding:7px 8px 7px 12px}#title h1{font-size:18px}#title p{font-size:14px;line-height:1.25}
-#cap{left:calc(var(--gap) + 52px + env(safe-area-inset-left));bottom:auto;width:var(--tw);max-width:none;min-height:54px;transform:none!important}
+#title div{width:var(--tw);min-height:66px;padding:7px 8px 7px 12px}#title h1{font-size:min(18px,calc((var(--tw) - 20px)*1.78/var(--n)));white-space:nowrap}#title p{font-size:14px;line-height:1.25}
+#cap{left:calc(var(--gap) + 52px + env(safe-area-inset-left));bottom:auto;width:var(--tw);max-width:none;min-height:66px;transform:none!important}
 #cap i{width:6px;flex:none}#cap div{padding:6px 8px 7px 8px}#cap h2{font-size:18px;line-height:1.2}#cap p{font-size:14px;line-height:1.25;margin:0}
 #side{right:calc(var(--gap) + env(safe-area-inset-right));left:auto;gap:2px}#side button{height:54px;padding:0;width:44px;font-size:0}
 #aboutBtn::after{content:"i";font:700 20px/1 Georgia,serif}#photoBtn{width:60px!important}#photoBtn::after{content:"Photo";font-size:15px;font-weight:700}
@@ -101,7 +101,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}dialog button{bac
 <div id="err" role="alert"></div>
 <div class="row"><button id="save">Load photos</button><button class="alt" id="forget">Forget token</button><button class="alt" data-close>Use drawn turf</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>const PHOTO=true,BUILT=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],BUILD="06a66061";</script>
+<script>const PHOTO=true,BUILT=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],BUILD="6030a7ea";</script>
 <script>
 (async()=>{
 const $=i=>document.getElementById(i),lastHole=(v)=>{try{if(v)sessionStorage.setItem('mendip-golf-club-hole',v);return sessionStorage.getItem('mendip-golf-club-hole')}catch(e){return null}},asked=+(location.hash.match(/\d+/)||[])[0]||+lastHole(),HOLE_N=BUILT.includes(asked)?asked:BUILT[0];
@@ -299,12 +299,12 @@ const phone=()=>innerWidth<=600||innerHeight<=500;
 function hud(){
  const fs_=full.find((s,i)=>t>=s.t&&t<(i<full.length-1?full[i+1].t-1.2:t1-.5));let c=['','',''];const g0=D.gz;
  if(mode==='explore'){const p=Math.round(Math.hypot(E.x-px,E.y-py)/.9144),q=Math.round(Math.hypot(E.x-D.tee[0],E.y-D.tee[1])/.9144);c=[p<4?'At the pin':p+' yards to the pin',(q<4?'On the back tee.':q+' from the back tee.')+' Drag to move, pinch to zoom, twist to turn.','ex']}
- else if(t>.8&&t<T0-.4)c=['The hole','Yellow lines: landing zone.'+(D.hazards.length?(D.hazards.some(h=>h.k==='water')?' Sand and blue labels: bunkers and water,':' Sand labels: bunkers,')+' yards to reach and clear'+(D.hazards.some(h=>h.r==='l')?(D.par>4?'. Side stripe: measured from the last landing spot':'. Yellow edge: measured from the landing spot'):' from the tee'):' No bunkers in play on this hole'),'ex'];else
+ else if(t>.8&&t<T0-.4)c=['The hole',(D.par>3?'Yellow lines: landing zone.':'Par 3.')+(D.hazards.length?(D.hazards.some(h=>h.k==='water')?' Sand and blue labels: bunkers and water,':' Sand labels: bunkers,')+' yards to reach and clear'+(D.hazards.some(h=>h.r==='l')?(D.par>4?'. Side stripe: measured from the last landing spot':'. Yellow edge: measured from the landing spot'):' from the tee'):' No bunkers in play on this hole'),'ex'];else
  if(fs_)c=[fs_.name,fs_.a+', '+fs_.b,''];
  else if(t>=t1&&t<t2-.3)c=['First putt',putts[0].a+', '+putts[0].b,'putt'];
  else if(t>=t2&&t<t3)c=['Second putt',putts[1].a+'. '+putts[1].b,'putt'];
  else if(t>=t3+.6&&t<END-1)c=['The green',`Lines every 10 cm. ${fmt((g0[1]-g0[0])*100)} cm from low (blue) to high (red)`,'green'];
- if(phone()&&c[0])c[1]=c[1].replace(/^(\d+) yards, (\d+) yards of carry, peaking (\d+) yards up/,'$1 yds, $2 carry, $3 yds high').replace(' Drag to move, pinch to zoom, twist to turn.',' Drag, pinch or twist.').replace(/^Yellow lines: landing zone\..*/,D.hazards.length?'Yellow: landing zone. Other labels: yards to reach and clear hazards':'Yellow lines: landing zone');
+ if(phone()&&c[0])c[1]=c[1].replace(/^(\d+) yards, (\d+) yards of carry, peaking (\d+) yards up/,'$1 yds, $2 carry, $3 yds high').replace(' Drag to move, pinch to zoom, twist to turn.',' Drag, pinch or twist.').replace(/^Yellow lines: landing zone\..*/,D.hazards.length?'Yellow: landing zone. Other labels: yards to reach and clear hazards':'Yellow lines: landing zone').replace(/^Par 3\..*/,D.hazards.length?'Labels: yards to reach and clear hazards':'No bunkers in play');
  const k=c.join('|');if(k!==wasCap){wasCap=k;cap.classList.toggle('off',!c[0]);if(c[0]){cap.querySelector('h2').textContent=c[0];cap.querySelector('p').textContent=c[1];cap.classList.toggle('putt',c[2]==='putt');cap.classList.toggle('green',c[2]==='green');cap.classList.toggle('ex',c[2]==='ex')}}
  const v=pin.clone();v.y+=FL+.6;const yds=fmt(Math.hypot(ballP.x-pin.x,ballP.z-pin.z)/.9144);v.project(cam);const on=mode==='fly'&&v.z<1&&t<TL+6*q8&&Math.abs(v.x)<1;tag.style.opacity=on?1-ss(TL+4.5*q8,TL+5.8*q8,t):0;
  if(on){tag.textContent=(yds<1?1:yds)+' yards';tag.style.transform=`translate(${(v.x*.5+.5)*innerWidth}px,${(-v.y*.5+.5)*innerHeight-24}px) translate(-50%,-100%)`}
